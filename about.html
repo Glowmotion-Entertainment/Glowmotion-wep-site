@@ -9,7 +9,7 @@
         html { scroll-behavior: smooth; }
         body { font-family: 'Noto Sans KR', sans-serif; background-color: #050505; color: #fff; overflow-x: hidden; }
 
-        /* 상단 완전히 까만 고정 네비게이션 바 */
+        /* 상단 완전히 까만 고정 네비게이션 바 (수정된 버전) */
         .navbar {
             background-color: #000000;
             width: 100%;
@@ -17,13 +17,13 @@
             position: fixed;
             top: 0;
             left: 0;
-            z-index: 9999;
+            z-index: 9999; /* 클릭이 절대 가려지지 않도록 최상단으로 설정 */
             border-bottom: 1px solid rgba(255, 255, 255, 0.1);
         }
 
         .nav-container {
             width: 100%;
-            max-width: 1400px;
+            max-width: 100%;
             height: 100%;
             margin: 0 auto;
             padding: 0 40px;
@@ -43,7 +43,7 @@
             letter-spacing: 1.5px;
         }
 
-        .logo-img { height: 35px; width: auto; object-fit: contain; }
+        .logo-img { height: 35px; width: auto; }
 
         .nav-menu { display: flex; gap: 30px; }
         .nav-item {
@@ -54,30 +54,10 @@
             letter-spacing: 1px;
             transition: color 0.3s;
             position: relative;
-            z-index: 10000;
+            z-index: 10000; /* 링크 자체에 마우스 이벤트가 확실히 닿도록 지정 */
             cursor: pointer;
         }
         .nav-item:hover, .nav-item.active { color: #fff; font-weight: 700; }
-
-        /* 햄버거 토글 버튼 (PC에서는 숨김) */
-        .menu-toggle {
-            display: none;
-            flex-direction: column;
-            justify-content: space-between;
-            width: 28px;
-            height: 20px;
-            background: transparent;
-            border: none;
-            cursor: pointer;
-            z-index: 10001;
-        }
-        .menu-toggle span {
-            display: block;
-            width: 100%;
-            height: 2px;
-            background-color: #ffffff;
-            transition: all 0.3s ease;
-        }
 
         .section-wrapper {
             width: 100%;
@@ -211,47 +191,6 @@
             fill: currentColor;
             display: block;
         }
-
-        /* 모바일 반응형 네비게이션 바 (1024px 이하) */
-        @media (max-width: 1024px) {
-            .nav-container {
-                padding: 0 20px;
-            }
-            .logo {
-                font-size: 15px;
-                gap: 10px;
-            }
-            .logo-img {
-                height: 28px;
-            }
-            .menu-toggle {
-                display: flex;
-            }
-            .nav-menu {
-                position: absolute;
-                top: 70px;
-                left: 0;
-                width: 100%;
-                background-color: #000000;
-                flex-direction: column;
-                align-items: center;
-                gap: 0;
-                max-height: 0;
-                overflow: hidden;
-                transition: max-height 0.3s ease-in-out;
-                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-            }
-            .nav-menu.active {
-                max-height: 350px;
-            }
-            .nav-item {
-                width: 100%;
-                text-align: center;
-                padding: 15px 0;
-                font-size: 15px;
-                border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-            }
-        }
     </style>
 </head>
 <body>
@@ -263,13 +202,7 @@
                 <img src="logo.png" alt="Glowmotion Logo" class="logo-img" onerror="this.style.display='none'">
                 <span>GLOWMOTION</span>
             </a>
-            <!-- 햄버거 토글 버튼 -->
-            <button class="menu-toggle" id="menuToggle" aria-label="메뉴 열기">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-            <nav class="nav-menu" id="navMenu">
+            <nav class="nav-menu">
                 <a href="about.html" class="nav-item active">ABOUT</a>
                 <a href="talent.html" class="nav-item">TALENT</a>
                 <a href="news.html" class="nav-item">NEWS</a>
@@ -294,7 +227,7 @@
             <h2 class="section-title-white">OUR VISION</h2>
             <div class="text-white-bg">
                 <p>글로벌 독자들에게 새로운 경험과 즐거움을 선사하며, 미디어 시장의 새로운 기준을 제시합니다.</p>
-                <p>소속 직원, 크리에이터들과 함께 성장하는 것이 저희의 주요 과제입니다.</p>
+                <p>작은 불빛 하나가 하나의 세계가 될 때까지, 글로우모션이 함께 움직입니다.</p>
             </div>
         </div>
     </section>
@@ -323,20 +256,5 @@
         </div>
     </section>
 
-    <!-- 햄버거 메뉴 작동용 자바스크립트 -->
-    <script>
-        const menuToggle = document.getElementById('menuToggle');
-        const navMenu = document.getElementById('navMenu');
-
-        menuToggle.addEventListener('click', () => {
-            navMenu.classList.toggle('active');
-        });
-
-        document.querySelectorAll('.nav-item').forEach(item => {
-            item.addEventListener('click', () => {
-                navMenu.classList.remove('active');
-            });
-        });
-    </script>
 </body>
 </html>
