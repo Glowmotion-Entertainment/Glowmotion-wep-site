@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1기생 이강빛 데뷔 발표 - NEWS - Glowmotion</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Noto Sans KR', sans-serif; background-color: #050505; color: #fff; overflow-x: hidden; }
+
+        /* 상단 완전히 까만 고정 네비게이션 바 */
+        .navbar {
+            background-color: #000000;
+            width: 100%;
+            height: 70px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 9999;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-container {
+            width: 100%;
+            height: 100%;
+            margin: 0 auto;
+            padding: 0 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: #ffffff;
+            font-size: 20px;
+            font-weight: 700;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            letter-spacing: 1.5px;
+        }
+
+        .logo-img { height: 35px; width: auto; }
+
+        .nav-menu { display: flex; gap: 30px; }
+        .nav-item {
+            color: #ccc;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+            cursor: pointer;
+        }
+        .nav-item:hover, .nav-item.active { color: #fff; font-weight: 700; }
+
+        .article-main {
+            margin-top: 70px;
+            min-height: calc(100vh - 70px - 86px);
+            padding: 72px 20px 90px;
+            background-color: #050505;
+        }
+
+        .article-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .article-category {
+            display: inline-block;
+            font-size: 13px;
+            font-weight: 700;
+            color: #4da6ff;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+
+        .article-title {
+            font-size: 34px;
+            font-weight: 800;
+            line-height: 1.35;
+            margin-bottom: 28px;
+            padding-bottom: 22px;
+            border-bottom: 1px solid #2b2b2b;
+        }
+
+        .article-media {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            background-color: #1a1a24;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            margin-bottom: 36px;
+        }
+
+        .article-media img {
+            width: 100%;
+            height: 100%;
+            border: 0;
+            display: block;
+            object-fit: cover;
+        }
+
+        .schedule-box {
+            background-color: #121212;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-left: 4px solid #00ffa3;
+            border-radius: 8px;
+            padding: 24px 28px;
+            margin-bottom: 32px;
+        }
+
+        .schedule-row {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        .schedule-row + .schedule-row {
+            margin-top: 10px;
+        }
+
+        .schedule-label {
+            color: #888888;
+            font-weight: 700;
+            min-width: 84px;
+        }
+
+        .schedule-value {
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        .article-body {
+            font-size: 17px;
+            line-height: 1.85;
+            color: #dddddd;
+        }
+
+        .article-body p + p { margin-top: 18px; }
+
+        .article-body .ai-notice {
+            font-size: 13px;
+            color: #888888;
+            margin-top: 24px;
+        }
+
+        .article-actions {
+            margin-top: 52px;
+            padding-top: 24px;
+            border-top: 1px solid #222222;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .btn-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 22px;
+            border-radius: 6px;
+            background-color: #141418;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            transition: background-color 0.2s, border-color 0.2s;
+        }
+
+        .btn-back:hover {
+            background-color: #1f1f26;
+            border-color: #7b00ff;
+        }
+
+        .btn-chzzk {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 24px;
+            border-radius: 6px;
+            background-color: #00ffa3;
+            color: #050505;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 800;
+            transition: opacity 0.2s, transform 0.2s;
+        }
+
+        .btn-chzzk:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+
+        .info-section {
+            width: 100%;
+            background-color: #ffffff;
+            padding: 25px 0;
+        }
+
+        .info-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 30px;
+            display: flex;
+            align-items: center;
+        }
+
+        .brand-group { display: flex; align-items: center; gap: 14px; }
+        .bar-logo-img { height: 36px; width: auto; display: block; }
+        .bar-company-name {
+            font-size: 22px;
+            font-weight: 800;
+            color: #111111;
+            letter-spacing: 1.5px;
+            line-height: 1;
+        }
+
+        .youtube-link {
+            margin-left: auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #111111;
+            text-decoration: none;
+            transition: opacity 0.2s, transform 0.2s;
+        }
+
+        .youtube-link:hover { opacity: 0.7; transform: scale(1.05); }
+        .youtube-icon { width: 30px; height: 21px; fill: currentColor; display: block; }
+
+        @media (max-width: 600px) {
+            .nav-container { padding: 0 20px; }
+            .nav-menu { gap: 14px; }
+            .article-title { font-size: 24px; }
+            .schedule-row { flex-direction: column; align-items: flex-start; gap: 4px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <img src="logo.png" alt="Glowmotion Logo" class="logo-img" onerror="this.style.display='none'">
+                <span>GLOWMOTION</span>
+            </a>
+            <nav class="nav-menu">
+                <a href="about.html" class="nav-item">ABOUT</a>
+                <a href="talent.html" class="nav-item">TALENT</a>
+                <a href="news.html" class="nav-item active">NEWS</a>
+                <a href="notice.html" class="nav-item">NOTICE</a>
+                <a href="contact.html" class="nav-item">CONTACT</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="article-main">
+        <article class="article-container">
+            <span class="article-category">1st Lee Gangbit Debut</span>
+            <h1 class="article-title">1기생 이강빛 데뷔 발표</h1>
+
+            <div class="article-media">
+                <img src="lee%20gangbit%20debut%20lilustration.png" alt="1기생 이강빛 데뷔 발표 이미지" onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%221200%22 height=%22675%22%3E%3Crect width=%22100%25%22 height=%22100%25%22 fill=%22%231a1a24%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 fill=%22%23ffffff%22 font-size=%2236%22 text-anchor=%22middle%22 dominant-baseline=%22middle%22%3E1st%20DEBUT%3C/text%3E%3C/svg%3E';">
+            </div>
+
+            <div class="schedule-box">
+                <div class="schedule-row">
+                    <span class="schedule-label">데뷔 일정</span>
+                    <span class="schedule-value">2026년 12월 29일 오후 3시 30분</span>
+                </div>
+                <div class="schedule-row">
+                    <span class="schedule-label">플랫폼</span>
+                    <span class="schedule-value">치지직 (CHZZK)</span>
+                </div>
+            </div>
+
+            <div class="article-body">
+                <p>안녕하세요, 글로우모션(GLOWMOTION)입니다.</p>
+                <p>글로우모션의 1기생 이강빛이 오는 12월 29일 오후 3시 30분, 치지직(CHZZK)에서 데뷔 방송을 진행합니다.</p>
+                <p>첫 걸음을 함께해 주시는 만큼 많은 관심과 응원 부탁드리며, 아래 버튼을 통해 방송 채널로 바로 이동하실 수 있습니다.</p>
+                <p class="ai-notice">상단의 이미지는 AI로 제작되었습니다.</p>
+            </div>
+
+            <div class="article-actions">
+                <a href="news.html" class="btn-back">← NEWS 목록으로</a>
+                <a href="https://chzzk.naver.com/2bf47d8a17e7a766d0df147ba8d38d31" target="_blank" rel="noopener noreferrer" class="btn-chzzk">치지직 데뷔 방송 보러가기 ↗</a>
+            </div>
+        </article>
+    </main>
+
+    <section class="info-section">
+        <div class="info-container">
+            <div class="brand-group">
+                <img src="black logo.png" alt="Glowmotion Black Logo" class="bar-logo-img" onerror="this.style.display='none'">
+                <span class="bar-company-name">GLOWMOTION</span>
+            </div>
+            <a href="https://www.youtube.com/@GlowmotionEntertainment" target="_blank" rel="noopener noreferrer" class="youtube-link" title="Glowmotion YouTube">
+                <svg class="youtube-icon" viewBox="0 0 24 17" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M23.498 2.628a3.016 3.016 0 0 0-2.122-2.136C19.505 0 12 0 12 0s-7.505 0-9.377.492A3.017 3.017 0 0 0 .502 2.628C0 4.515 0 8.44 0 8.44s0 3.926.502 5.813a3.016 3.016 0 0 0 2.122 2.136c1.871.493 9.376.493 9.376.493s7.505 0 9.377-.493a3.015 3.015 0 0 0 2.122-2.136C24 12.366 24 8.44 24 8.44s0-3.925-.502-5.812zM9.545 12.022V4.858l6.273 3.582-6.273 3.582z"/>
+                </svg>
+            </a>
+        </div>
+    </section>
+
+</body>
+</html>
